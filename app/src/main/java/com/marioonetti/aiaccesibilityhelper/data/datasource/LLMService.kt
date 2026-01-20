@@ -89,6 +89,7 @@ const val CLICK_INSTRUCTION = "<start_of_turn>developer\n" +
             "}" +
         "<end_function_declaration>" +
         "<end_of_turn>\n"
+
 class LlmService(private val context: Context) {
 
     private val MODEL_NAME = "functiongemma_q8_ekv1024.task"
@@ -96,7 +97,6 @@ class LlmService(private val context: Context) {
     private val history = StringBuilder()
 
     init {
-        // Inicializamos el historial con el prompt del sistema
         history.append(BACKGROUND_COLOR_INSTRUCTION+MODAL_INSTRUCTION+CLICK_INSTRUCTION)
     }
 

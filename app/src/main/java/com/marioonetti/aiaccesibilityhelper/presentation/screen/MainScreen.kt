@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -53,22 +56,26 @@ fun MainScreen(
                 modifier = Modifier.padding(top = 32.dp)
             )
             Box(
-                modifier = Modifier.weight(1f),
                 contentAlignment = Alignment.Center
             ) {
                 ActionButtonsRow(
                     buttons = listOf(
-                        ActionButton("Button 1") {
+                        ActionButton(state.button1) {
                             viewModel.button1Clicked()
                         },
-                        ActionButton("Chat") {
+                        ActionButton(state.button2) {
                             viewModel.button2Clicked()
                         },
-                        ActionButton("Button 3") {
+                        ActionButton(state.button3) {
                             viewModel.button3Clicked()
                         }
                     )
                 )
+            }
+
+            if (state.bodyText.isNotBlank()){
+                Spacer(modifier = Modifier.height(20.dp))
+                Text(state.bodyText)
             }
         }
 

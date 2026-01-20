@@ -12,7 +12,9 @@ import com.marioonetti.aiaccesibilityhelper.domain.model.ChatMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.koin.core.component.getScopeId
 
 private const val TAG = "MainViewModel"
 
@@ -56,14 +58,15 @@ class MainViewModel(
 
     fun button1Clicked() {
         Log.d(TAG, "Button 1 clicked")
+        _uiState.update { _uiState.value.copy(bodyText = "Button 1 clicked") }
     }
 
     fun button2Clicked() {
-        Log.d(TAG, "Button 2 clicked")
+        _uiState.update { _uiState.value.copy(bodyText = "Button 2 clicked") }
     }
 
     fun button3Clicked() {
-        Log.d(TAG, "Button 3 clicked")
+        _uiState.update { _uiState.value.copy(bodyText = "Button 3 clicked") }
     }
 
     fun dismissModal() {
@@ -80,23 +83,25 @@ class MainViewModel(
 
     private fun changeBackgroundColor(color: String?) {
         Log.d(TAG, "Changing background color to: $color")
-        when (color) {
-            "red" -> _uiState.value.copy(backgroundColor = Color.Red)
-            "green" -> _uiState.value.copy(backgroundColor = Color.Green)
-            "blue" -> _uiState.value.copy(backgroundColor = Color.Blue)
+        val color = when (color) {
+            "red" -> Color.Red
+            "green" -> Color.Green
+            "blue" -> Color.Blue
             else -> {
                 Log.w(TAG, "Unknown color '$color', defaulting to white")
-                _uiState.value.copy(backgroundColor = Color.White)
+                Color.White
             }
         }
+        _uiState.update { _uiState.value.copy(backgroundColor = color) }
+
     }
 
     private fun clickOnButton(buttonText: String?) {
         Log.d(TAG, "Clicking button: $buttonText")
-        when (buttonText) {
-            "red" -> button1Clicked()
-            "green" -> button2Clicked()
-            "blue" -> button3Clicked()
+        when (buttonText?.uppercase()) {
+            _uiState.value.button1.uppercase() -> button1Clicked()
+            _uiState.value.button2.uppercase() -> button2Clicked()
+            _uiState.value.button3.uppercase() -> button3Clicked()
             else -> {
                 Log.w(TAG, "Unknown button '$buttonText'")
             }
@@ -116,4 +121,8 @@ data class MainState(
     val showModal: Boolean = false,
     val modalMessage: String = "",
     val fabClicked: Boolean = false,
+    val button1: String = "Accept",
+    val button2: String = "Navigate",
+    val button3: String = "Close",
+    val bodyText: String = "",
 )
